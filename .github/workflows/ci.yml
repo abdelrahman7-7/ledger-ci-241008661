@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feature/build-pipeline
   pull_request:
     branches:
       - main
@@ -14,7 +15,9 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
-      - name: Register CI gate
-        run: echo "CI gate registered!"
+      - name: Run Payment Ledger Validation
+        run: |
+          chmod +x scripts/validate_ledger.sh
+          ./scripts/validate_ledger.sh
